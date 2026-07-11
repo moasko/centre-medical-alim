@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centre Médical ALIM — Cocody Angré, Abidjan</title>
+<meta name="description" content="Centre Médical ALIM à Cocody Angré : consultations de médecine générale et spécialisée, analyses biomédicales et suivi. Une équipe à votre écoute, du lundi au samedi. Prise de rendez-vous simple.">
+<meta property="og:title" content="Centre Médical ALIM — Cocody Angré, Abidjan">
+<meta property="og:description" content="Consultations générales et spécialisées, analyses biomédicales. Conventionné avec les principales assurances santé.">
+<meta name="theme-color" content="#0E9E93">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --soft:#F4F9F8; --soft2:#EDF5F3; --surface:#ffffff;
+    --ink:#122A38; --ink2:#3A5462; --muted:#6C8391; --line:#E6EEEC; --line2:#EFF4F3;
+    --teal:#0E9E93; --teal-d:#0B7C73; --teal-soft:#E4F3F1;
+    --warn:#DB6B3E; --warn-soft:#FBEDE5;
+    --sh:0 1px 2px rgba(18,42,56,.05); --sh2:0 8px 30px rgba(18,42,56,.07);
+    --max:1160px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink2);font-family:'Inter',system-ui,sans-serif;font-size:16px;
+    line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,h4{font-family:'Manrope',sans-serif;color:var(--ink);line-height:1.16;letter-spacing:-.02em}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .muted{color:var(--muted)} .teal{color:var(--teal-d)}
+  .btn{font-family:'Manrope';font-weight:700;font-size:15px;padding:12px 22px;border-radius:12px;
+    display:inline-flex;align-items:center;gap:9px;cursor:pointer;border:1px solid transparent;transition:.2s}
+  .btn-primary{background:var(--teal);color:#fff}
+  .btn-primary:hover{background:var(--teal-d)}
+  .btn-soft{background:var(--teal-soft);color:var(--teal-d)}
+  .btn-soft:hover{background:#d7ece9}
+  .btn-line{border-color:var(--line);color:var(--ink)}
+  .btn-line:hover{border-color:#cddedb}
+
+  /* topbar */
+  .topbar{background:var(--soft2);border-bottom:1px solid var(--line2);font-size:13.5px;color:var(--ink2)}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:40px;gap:16px}
+  .topbar a{color:var(--teal-d);font-weight:600}
+  .topbar .l{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  .topbar .dotgreen{width:8px;height:8px;border-radius:50%;background:#2FBF71;display:inline-block;margin-right:7px;vertical-align:1px}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand .logo{width:38px;height:38px;border-radius:11px;background:var(--teal-soft);display:flex;align-items:center;justify-content:center;color:var(--teal-d)}
+  .brand .logo svg{width:22px;height:22px}
+  .brand b{font-family:'Manrope';font-weight:800;font-size:18px;color:var(--ink);letter-spacing:-.01em;display:block;line-height:1.1}
+  .brand small{font-size:11.5px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+  .navlinks{display:flex;gap:30px;align-items:center}
+  .navlinks a{font-size:15px;color:var(--ink2);font-weight:500}
+  .navlinks a:hover{color:var(--teal-d)}
+  .navtoggle{display:none;background:none;border:none;color:var(--ink);cursor:pointer}
+
+  /* hero */
+  .hero{padding:70px 0 60px;background:linear-gradient(180deg,var(--soft),#fff)}
+  .hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:54px;align-items:center}
+  .chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+    border-radius:100px;padding:7px 14px;font-size:13.5px;font-weight:600;color:var(--ink2);box-shadow:var(--sh)}
+  .chip .live{width:8px;height:8px;border-radius:50%;background:#2FBF71;box-shadow:0 0 0 4px rgba(47,191,113,.16)}
+  .chip.closed .live{background:#C0522F;box-shadow:0 0 0 4px rgba(192,82,47,.16)}
+  .hero h1{font-size:clamp(34px,5vw,54px);font-weight:800;margin:22px 0 18px}
+  .hero p.lead{font-size:clamp(16px,2vw,19px);color:var(--ink2);max-width:52ch;margin-bottom:30px}
+  .hero .actions{display:flex;gap:13px;flex-wrap:wrap}
+  .hero .assur{margin-top:26px;font-size:14px;color:var(--muted)}
+  .infocard{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh2);overflow:hidden}
+  .infocard .hd{background:var(--teal);color:#fff;padding:18px 22px;font-family:'Manrope';font-weight:700;display:flex;justify-content:space-between;align-items:center}
+  .infocard .hd .st{font-size:12.5px;font-weight:600;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:100px}
+  .infocard .bd{padding:8px 22px 14px}
+  .irow{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--line2)}
+  .irow:last-child{border-bottom:none}
+  .irow .ic{color:var(--teal-d);flex-shrink:0;margin-top:2px}
+  .irow .ic svg{width:20px;height:20px;display:block}
+  .irow .k{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .irow .v{font-family:'Manrope';font-weight:600;color:var(--ink);font-size:15.5px}
+  .irow .v a:hover{color:var(--teal-d)}
+
+  /* trust strip */
+  .trust{border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);background:#fff}
+  .trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1px}
+  .trust .c{padding:26px 20px;text-align:center}
+  .trust .n{font-family:'Manrope';font-weight:800;font-size:30px;color:var(--ink)}
+  .trust .n span{color:var(--teal-d)}
+  .trust .l{font-size:13.5px;color:var(--muted);margin-top:4px}
+
+  section.pad{padding:84px 0}
+  .shead{max-width:640px;margin-bottom:44px}
+  .shead .tag{color:var(--teal-d);font-family:'Manrope';font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  .shead h2{font-size:clamp(26px,3.8vw,40px);font-weight:800;margin:14px 0 14px}
+  .shead p{color:var(--ink2);font-size:17px}
+
+  /* spécialités */
+  .spec{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 26px;box-shadow:var(--sh);transition:box-shadow .25s, transform .25s}
+  .card:hover{box-shadow:var(--sh2);transform:translateY(-3px)}
+  .card .ic{color:var(--teal-d);margin-bottom:16px}
+  .card .ic svg{width:28px;height:28px;display:block}
+  .card h3{font-size:18.5px;font-weight:700;margin-bottom:8px}
+  .card p{color:var(--ink2);font-size:14.5px}
+
+  /* analyses split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .split.soft{background:var(--soft);border-radius:26px;padding:52px}
+  .lab{list-style:none;margin-top:20px}
+  .lab li{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line2);font-family:'Manrope';font-weight:600;color:var(--ink)}
+  .lab li:first-child{border-top:none}
+  .lab .ck{color:var(--teal-d);flex-shrink:0}
+  .lab .ck svg{width:20px;height:20px;display:block}
+  .visual{border-radius:20px;background:linear-gradient(160deg,#EAF5F3,#F6FBFA);border:1px solid var(--line);
+    aspect-ratio:4/3.4;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  .visual .big{color:var(--teal);opacity:.85} .visual .big svg{width:120px;height:120px}
+  .visual .float{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh2);padding:14px 16px;font-family:'Manrope'}
+  .visual .f1{top:26px;left:26px;font-weight:700;color:var(--ink);font-size:14px}
+  .visual .f1 small{display:block;color:var(--muted);font-weight:600;font-size:12px}
+  .visual .f2{bottom:26px;right:26px;display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);font-size:14px}
+  .visual .f2 .d{width:9px;height:9px;border-radius:50%;background:#2FBF71}
+
+  /* parcours */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .st{position:relative;padding-top:52px}
+  .st .num{position:absolute;top:0;left:0;width:40px;height:40px;border-radius:12px;background:var(--teal-soft);
+    color:var(--teal-d);font-family:'Manrope';font-weight:800;display:flex;align-items:center;justify-content:center}
+  .st h4{font-size:18px;font-weight:700;margin-bottom:8px}
+  .st p{color:var(--ink2);font-size:14.5px}
+
+  /* infos pratiques */
+  .infos{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:start}
+  .hours{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);overflow:hidden}
+  .hours .hh{padding:18px 24px;border-bottom:1px solid var(--line2);display:flex;justify-content:space-between;align-items:center}
+  .hours .hh h3{font-size:18px}
+  .hrow{display:flex;justify-content:space-between;padding:13px 24px;border-bottom:1px solid var(--line2);font-size:15px}
+  .hrow:last-child{border-bottom:none}
+  .hrow.today{background:var(--teal-soft)}
+  .hrow .d{font-family:'Manrope';font-weight:600;color:var(--ink)}
+  .hrow .t{color:var(--ink2)}
+  .hrow.off .t{color:var(--warn)}
+  .practical{display:flex;flex-direction:column;gap:16px}
+  .pcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--sh)}
+  .pcard h4{font-size:16px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:9px}
+  .pcard h4 svg{width:20px;height:20px;color:var(--teal-d)}
+  .pcard p{font-size:14.5px;color:var(--ink2)}
+  .pcard.urg{background:var(--warn-soft);border-color:#F2D8C9}
+  .pcard.urg h4 svg{color:var(--warn)}
+  .tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:100px;padding:6px 13px;font-size:13px;margin:3px 4px 3px 0;font-weight:600;color:var(--ink2)}
+
+  /* cta */
+  .cta{background:linear-gradient(120deg,#0E9E93,#0B7C73);border-radius:24px;padding:56px 48px;color:#fff;text-align:center;position:relative;overflow:hidden}
+  .cta:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 120% at 50% 0%,rgba(255,255,255,.14),transparent 60%)}
+  .cta h2{color:#fff;font-size:clamp(26px,3.6vw,38px);position:relative;margin-bottom:14px;max-width:22ch;margin-left:auto;margin-right:auto}
+  .cta p{position:relative;color:rgba(255,255,255,.9);max-width:50ch;margin:0 auto 28px;font-size:17px}
+  .cta .actions{position:relative;display:flex;gap:13px;justify-content:center;flex-wrap:wrap}
+  .cta .btn-primary{background:#fff;color:var(--teal-d)} .cta .btn-primary:hover{background:#f0faf9}
+  .cta .btn-line{border-color:rgba(255,255,255,.4);color:#fff}
+
+  /* contact */
+  .contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px}
+  form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--sh)}
+  .frow{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+  label{display:block;font-size:13px;color:var(--muted);margin:15px 0 7px;font-weight:600}
+  input,textarea,select{width:100%;background:var(--soft);border:1px solid var(--line);border-radius:11px;color:var(--ink);
+    padding:12px 14px;font-family:inherit;font-size:15px;outline:none;transition:border .2s}
+  input:focus,textarea:focus,select:focus{border-color:var(--teal);background:#fff}
+  textarea{min-height:108px;resize:vertical}
+  form .btn{margin-top:20px;width:100%;justify-content:center}
+
+  footer{background:var(--soft);border-top:1px solid var(--line2);padding:46px 0 34px;margin-top:10px}
+  .fgrid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:28px}
+  .fgrid .about{max-width:34ch}
+  .fgrid .about p{color:var(--muted);font-size:14px;margin-top:12px}
+  .fcol h5{font-family:'Manrope';font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  .fcol a,.fcol div{display:block;color:var(--ink2);font-size:14.5px;padding:4px 0}
+  .fcol a:hover{color:var(--teal-d)}
+  .fbar{margin-top:34px;padding-top:20px;border-top:1px solid var(--line2);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:13px}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:.6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:920px){
+    .hero .grid,.split,.infos,.contact{grid-template-columns:1fr;gap:34px}
+    .split.soft{padding:34px}
+    .spec{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr);gap:30px}
+    .trust .wrap{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:640px){
+    .navlinks{display:none} .navtoggle{display:block}
+    .navlinks.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:#fff;border-bottom:1px solid var(--line);padding:16px 24px;gap:14px}
+    .spec,.frow{grid-template-columns:1fr}
+    .topbar .l a.hidem{display:none}
+    section.pad{padding:60px 0}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="l">
+      <span><span class="dotgreen"></span><span id="topstatus">Ouvert aujourd'hui</span></span>
+      <span class="hidem muted">Angré Petro Ivoire, Cocody — Abidjan</span>
+    </div>
+    <div><a href="tel:+2252722535900">Urgences &amp; rendez-vous : +225 27 22 53 59 00</a></div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.35-9.5-8.5C1 9 3 5.5 6.5 5.5c2 0 3.5 1.5 5.5 3 2-1.5 3.5-3 5.5-3C21 5.5 23 9 21.5 12.5 19 16.65 12 21 12 21Z"/><path d="M12 8.5v5M9.5 11h5"/></svg></span>
+      <div><b>Centre Médical ALIM</b><small>Cocody Angré · Abidjan</small></div>
+    </div>
+    <nav class="navlinks" id="nav">
+      <a href="#centre">Le centre</a>
+      <a href="#specialites">Spécialités</a>
+      <a href="#analyses">Analyses</a>
+      <a href="#infos">Infos pratiques</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="btn btn-primary">Prendre rendez-vous</a>
+    </nav>
+    <button class="navtoggle" id="navtoggle" aria-label="Menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <span class="chip reveal" id="statusChip"><span class="live"></span><span id="statusText">Ouvert — ferme à 20h00</span></span>
+      <h1 class="reveal">Une équipe médicale proche de vous, à Cocody Angré.</h1>
+      <p class="lead reveal">Consultations de médecine générale et spécialisée, analyses biomédicales et suivi personnalisé. Au Centre Médical ALIM, vous êtes accueilli rapidement, écouté et accompagné — du lundi au samedi.</p>
+      <div class="actions reveal">
+        <a href="#contact" class="btn btn-primary">Prendre rendez-vous
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="tel:+2252722535900" class="btn btn-line">Appeler le centre</a>
+      </div>
+      <div class="assur reveal">Conventionné avec les principales compagnies d'assurance santé.</div>
+    </div>
+    <div class="infocard reveal">
+      <div class="hd">Informations <span class="st" id="cardStatus">Ouvert</span></div>
+      <div class="bd">
+        <div class="irow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><div class="k">Adresse</div><div class="v">Angré Petro Ivoire, Cocody<br><span style="font-weight:400;color:var(--ink2);font-size:14px">Face à la Pharmacie Saint Christophe</span></div></div></div>
+        <div class="irow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5c0 9 6 15 15 15l-1-4-4-1-2 2c-2-1-4-3-5-5l2-2-1-4-4-1Z"/></svg></span><div><div class="k">Téléphone</div><div class="v"><a href="tel:+2252722535900">+225 27 22 53 59 00</a></div></div></div>
+        <div class="irow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><div class="k">Horaires</div><div class="v">Lun – Ven : 08h – 20h<br><span style="font-weight:400;color:var(--ink2);font-size:14px">Samedi : 08h – 12h</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="wrap">
+    <div class="c"><div class="n">6<span>j/7</span></div><div class="l">ouvert du lundi au samedi</div></div>
+    <div class="c"><div class="n">3<span>+</span></div><div class="l">pôles : consultation, spécialités, analyses</div></div>
+    <div class="c"><div class="n">12h</div><div class="l">d'amplitude horaire en semaine</div></div>
+    <div class="c"><div class="n">Assur.</div><div class="l">conventionné avec les grandes mutuelles</div></div>
+  </div>
+</div>
+
+<!-- CENTRE -->
+<section class="pad" id="centre">
+  <div class="wrap split">
+    <div class="reveal">
+      <div class="shead" style="margin-bottom:22px"><div class="tag">Le centre</div></div>
+      <h2 style="font-size:clamp(26px,3.6vw,38px)">Des soins de qualité, dans un cadre humain et accessible.</h2>
+      <p style="margin-top:18px">Le Centre Médical ALIM est un établissement de santé de proximité situé au cœur d'Angré. Notre vocation est simple : offrir à chaque patient une prise en charge sérieuse, rapide et bienveillante, sans parcours compliqué.</p>
+      <p style="margin-top:14px;color:var(--ink2)">Consultation générale, avis spécialisés et analyses biomédicales sont réunis en un même lieu, pour vous éviter les allers-retours et gagner un temps précieux dans votre suivi.</p>
+    </div>
+    <div class="visual reveal">
+      <div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M12 21s-7-4.35-9.5-8.5C1 9 3 5.5 6.5 5.5c2 0 3.5 1.5 5.5 3 2-1.5 3.5-3 5.5-3C21 5.5 23 9 21.5 12.5 19 16.65 12 21 12 21Z"/><path d="M12 9v5M9.5 11.5h5"/></svg></div>
+      <div class="float f1">Accueil sans rendez-vous<small>selon disponibilité</small></div>
+      <div class="float f2"><span class="d"></span>Équipe présente aujourd'hui</div>
+    </div>
+  </div>
+</section>
+
+<!-- SPÉCIALITÉS -->
+<section class="pad" id="specialites" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div class="tag">Nos spécialités</div>
+      <h2>Une offre de soins complète, en un seul lieu.</h2>
+      <p>De la consultation courante au suivi spécialisé, nos praticiens couvrent l'essentiel de vos besoins de santé au quotidien.</p>
+    </div>
+    <div class="spec">
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5c0 9 6 15 15 15l-1-4-4-1-2 2c-2-1-4-3-5-5l2-2-1-4-4-1Z"/></svg></div><h3>Médecine générale</h3><p>Consultations, diagnostics, ordonnances et orientation. Votre premier interlocuteur pour tout problème de santé.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M6 21c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg></div><h3>Consultations spécialisées</h3><p>Accès à des avis spécialisés pour approfondir un diagnostic et adapter votre prise en charge.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 3v5l-4 8a3 3 0 0 0 3 4h8a3 3 0 0 0 3-4l-4-8V3"/><path d="M8 3h8M8 14h8"/></svg></div><h3>Analyses biomédicales</h3><p>Prélèvements et analyses de laboratoire, avec des résultats fiables pour orienter les décisions médicales.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6c-2-3-8-2-8 3 0 3 4 6 8 9 4-3 8-6 8-9 0-5-6-6-8-3Z"/></svg></div><h3>Pédiatrie &amp; suivi de l'enfant</h3><p>Un accompagnement attentif pour la santé et la croissance des plus jeunes.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></div><h3>Santé de la femme</h3><p>Suivi gynécologique et conseils de prévention, dans le respect et la confidentialité.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v4a4 4 0 0 0 8 0V3"/><path d="M12 11v6a4 4 0 0 1-8 0"/><circle cx="18" cy="16" r="2"/></svg></div><h3>Prévention &amp; bilans</h3><p>Bilans de santé et conseils personnalisés pour prévenir plutôt que guérir.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ANALYSES -->
+<section class="pad" id="analyses">
+  <div class="wrap split soft">
+    <div class="reveal">
+      <div class="shead" style="margin-bottom:18px"><div class="tag">Plateau d'analyses</div></div>
+      <h2 style="font-size:clamp(24px,3.4vw,34px)">Vos analyses réalisées sur place, sans détour.</h2>
+      <p style="margin-top:16px">Parce qu'un diagnostic juste commence par de bons examens, notre plateau biomédical vous permet de réaliser vos analyses courantes directement au centre.</p>
+      <ul class="lab">
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5 9-11"/></svg></span>Analyses sanguines &amp; bilans courants</li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5 9-11"/></svg></span>Prélèvements réalisés au centre</li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5 9-11"/></svg></span>Résultats communiqués rapidement</li>
+      </ul>
+    </div>
+    <div class="visual reveal" style="aspect-ratio:4/3">
+      <div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M9 3v5l-4.5 9A3 3 0 0 0 7 21h10a3 3 0 0 0 2.5-4L15 8V3"/><path d="M8 3h8M7.5 15h9"/></svg></div>
+      <div class="float f1">Résultats rapides<small>selon l'examen</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARCOURS -->
+<section class="pad" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div class="tag">Votre parcours</div>
+      <h2>Se faire soigner ici, en quatre étapes simples.</h2>
+    </div>
+    <div class="steps">
+      <div class="st reveal"><div class="num">1</div><h4>Prise de rendez-vous</h4><p>Par téléphone ou en ligne. Un accueil sans rendez-vous reste possible selon les disponibilités.</p></div>
+      <div class="st reveal"><div class="num">2</div><h4>Consultation</h4><p>Un praticien vous reçoit, vous écoute et pose un diagnostic clair.</p></div>
+      <div class="st reveal"><div class="num">3</div><h4>Analyses si besoin</h4><p>Les examens nécessaires sont réalisés sur place, sans vous renvoyer ailleurs.</p></div>
+      <div class="st reveal"><div class="num">4</div><h4>Suivi</h4><p>Traitement, conseils et suivi pour vous accompagner jusqu'à votre rétablissement.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INFOS PRATIQUES -->
+<section class="pad" id="infos">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div class="tag">Infos pratiques</div>
+      <h2>Horaires, accès et assurances.</h2>
+    </div>
+    <div class="infos">
+      <div class="hours reveal">
+        <div class="hh"><h3>Horaires d'ouverture</h3><span class="chip" id="hoursChip"><span class="live"></span><span id="hoursStatus">Ouvert</span></span></div>
+        <div class="hrow" data-day="1"><span class="d">Lundi</span><span class="t">08h00 – 20h00</span></div>
+        <div class="hrow" data-day="2"><span class="d">Mardi</span><span class="t">08h00 – 20h00</span></div>
+        <div class="hrow" data-day="3"><span class="d">Mercredi</span><span class="t">08h00 – 20h00</span></div>
+        <div class="hrow" data-day="4"><span class="d">Jeudi</span><span class="t">08h00 – 20h00</span></div>
+        <div class="hrow" data-day="5"><span class="d">Vendredi</span><span class="t">08h00 – 20h00</span></div>
+        <div class="hrow" data-day="6"><span class="d">Samedi</span><span class="t">08h00 – 12h00</span></div>
+        <div class="hrow off" data-day="0"><span class="d">Dimanche</span><span class="t">Fermé</span></div>
+      </div>
+      <div class="practical">
+        <div class="pcard reveal"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Accès</h4><p>Angré Petro Ivoire, Cocody — face à la Pharmacie Saint Christophe. BP 80 Cidex 02 Abidjan 08. Facilement accessible en voiture comme en transport.</p></div>
+        <div class="pcard reveal"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>Assurances</h4><p>Le centre est conventionné avec les principales compagnies d'assurance santé. Munissez-vous de votre carte lors de votre visite.</p><div class="tags" style="margin-top:8px"><span>Prise en charge</span><span>Mutuelles</span><span>Tiers payant</span></div></div>
+        <div class="pcard urg reveal"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 8v5M12 16h.01"/><circle cx="12" cy="12" r="9"/></svg>Besoin urgent ?</h4><p>Appelez directement le centre au <a href="tel:+2252722535900" style="color:var(--warn);font-weight:700">+225 27 22 53 59 00</a>. Notre équipe vous orientera au plus vite.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="pad" style="padding-top:20px">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Prenez soin de vous. Prenons rendez-vous.</h2>
+      <p>Un symptôme, un bilan de contrôle ou un suivi : n'attendez pas. Notre équipe vous reçoit dans les meilleurs délais.</p>
+      <div class="actions">
+        <a href="#contact" class="btn btn-primary">Demander un rendez-vous</a>
+        <a href="tel:+2252722535900" class="btn btn-line">+225 27 22 53 59 00</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="pad" id="contact" style="padding-top:44px">
+  <div class="wrap contact">
+    <div class="reveal">
+      <div class="shead" style="margin-bottom:22px"><div class="tag">Contact</div><h2 style="font-size:clamp(26px,3.4vw,36px)">Écrivez-nous.</h2><p>Renseignez vos coordonnées, nous vous rappelons pour fixer votre rendez-vous.</p></div>
+      <div class="pcard" style="margin-bottom:14px"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Aujourd'hui</h4><p id="todayLine">Chargement des horaires…</p></div>
+      <div class="pcard"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5c0 9 6 15 15 15l-1-4-4-1-2 2c-2-1-4-3-5-5l2-2-1-4-4-1Z"/></svg>Téléphone</h4><p><a href="tel:+2252722535900" style="color:var(--teal-d);font-weight:700">+225 27 22 53 59 00</a></p></div>
+    </div>
+    <form class="reveal" onsubmit="return submitForm(event)">
+      <div class="frow">
+        <div><label>Nom complet</label><input type="text" required placeholder="Votre nom"></div>
+        <div><label>Téléphone</label><input type="tel" required placeholder="+225 …"></div>
+      </div>
+      <label>Motif</label>
+      <select>
+        <option>Consultation de médecine générale</option>
+        <option>Consultation spécialisée</option>
+        <option>Analyses biomédicales</option>
+        <option>Suivi pédiatrique</option>
+        <option>Santé de la femme</option>
+        <option>Autre</option>
+      </select>
+      <label>Message (facultatif)</label>
+      <textarea placeholder="Précisez votre demande…"></textarea>
+      <button class="btn btn-primary" type="submit">Envoyer ma demande
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="about">
+        <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.35-9.5-8.5C1 9 3 5.5 6.5 5.5c2 0 3.5 1.5 5.5 3 2-1.5 3.5-3 5.5-3C21 5.5 23 9 21.5 12.5 19 16.65 12 21 12 21Z"/><path d="M12 8.5v5M9.5 11h5"/></svg></span><div><b style="font-family:Manrope;font-weight:800;color:var(--ink)">Centre Médical ALIM</b></div></div>
+        <p>Établissement de santé de proximité à Cocody Angré. Consultations, spécialités et analyses réunies en un même lieu.</p>
+      </div>
+      <div class="fcol"><h5>Le centre</h5><a href="#specialites">Spécialités</a><a href="#analyses">Analyses</a><a href="#infos">Infos pratiques</a><a href="#contact">Rendez-vous</a></div>
+      <div class="fcol"><h5>Coordonnées</h5><a href="tel:+2252722535900">+225 27 22 53 59 00</a><div>Angré Petro Ivoire, Cocody</div><div>BP 80 Cidex 02 Abidjan 08</div><div>Lun–Ven 08h–20h · Sam 08h–12h</div></div>
+    </div>
+    <div class="fbar"><span>© 2026 Centre Médical ALIM — Tous droits réservés.</span><span>Cocody Angré, Abidjan · Côte d'Ivoire</span></div>
+  </div>
+</footer>
+
+<script>
+  // mobile nav
+  var t=document.getElementById('navtoggle'),n=document.getElementById('nav');
+  t.addEventListener('click',function(){n.classList.toggle('open');});
+  n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');});});
+  // reveal
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  // open-now logic
+  var hours={1:[8,20],2:[8,20],3:[8,20],4:[8,20],5:[8,20],6:[8,12],0:null};
+  var days=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+  function pad(h){return (h<10?'0'+h:h)+'h00';}
+  function computeStatus(){
+    var now=new Date(),d=now.getDay(),h=now.getHours()+now.getMinutes()/60,r=hours[d];
+    var open=r&&h>=r[0]&&h<r[1];
+    var txt,short;
+    if(open){txt='Ouvert — ferme à '+pad(r[1]);short='Ouvert';}
+    else{
+      // find next opening
+      var i=0,nd=d,found=null;
+      for(i=0;i<7;i++){var cd=(d+i)%7;var cr=hours[cd];if(cr){ if(i===0&&h<cr[0]){found={day:'aujourd’hui',h:cr[0]};break;} if(i>0){found={day:(i===1?'demain':days[cd]),h:cr[0]};break;} }}
+      txt=found?('Fermé — ouvre '+found.day+' à '+pad(found.h)):'Fermé';short='Fermé';
+    }
+    return {open:open,txt:txt,short:short,dayName:days[d],range:r};
+  }
+  function applyStatus(){
+    var s=computeStatus();
+    document.getElementById('statusText').textContent=s.txt;
+    document.getElementById('hoursStatus').textContent=s.short;
+    document.getElementById('cardStatus').textContent=s.short;
+    document.getElementById('topstatus').textContent=s.open?'Ouvert maintenant':'Actuellement fermé';
+    var chip=document.getElementById('statusChip'),hchip=document.getElementById('hoursChip');
+    if(!s.open){chip.classList.add('closed');hchip.classList.add('closed');}
+    // today line
+    var tl=document.getElementById('todayLine');
+    if(s.range){tl.innerHTML='Nous sommes ouverts '+ (s.dayName.charAt(0).toUpperCase()+s.dayName.slice(1)) +' de '+pad(s.range[0])+' à '+pad(s.range[1])+'. <b style="color:var(--ink)">'+s.short+' actuellement.</b>';}
+    else{tl.innerHTML='Le centre est fermé le dimanche. Réouverture lundi à 08h00.';}
+    // highlight today's row
+    var today=new Date().getDay();
+    document.querySelectorAll('.hrow').forEach(function(row){if(parseInt(row.getAttribute('data-day'))===today)row.classList.add('today');});
+  }
+  applyStatus();
+  function submitForm(e){e.preventDefault();alert('Merci. Sur le site en ligne, votre demande sera transmise directement au secrétariat du centre, qui vous rappellera.');return false;}
+</script>
+</body>
+</html>
